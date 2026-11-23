@@ -2,6 +2,8 @@
 
 # 🗓️ Booking Agent · 智能预约平台
 
+🚀 **在线体验**：[https://43.139.62.228.com](https://43.139.62.228.com)
+
 **用自然语言完成预约：一个可配置、可降级、可部署的 AI Agent 预约系统**
 
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
