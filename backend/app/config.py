@@ -4,6 +4,10 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
+def _env_bool(name: str, default: str = "false") -> bool:
+    return os.getenv(name, default).strip().lower() in ("1", "true", "yes", "on")
+
+
 class Settings:
     DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite:///./study_room.db")
 
@@ -39,6 +43,20 @@ class Settings:
 
     DEEPSEEK_API_KEY: str = os.getenv("DEEPSEEK_API_KEY", "")
     DEEPSEEK_MODEL: str = os.getenv("DEEPSEEK_MODEL", "deepseek-chat")
+
+    # LangSmith 追踪：默认关闭；开启后每次对话上报输入/输出/耗时/token/报错
+    LANGSMITH_TRACING: bool = _env_bool(
+        "LANGSMITH_TRACING", os.getenv("LANGCHAIN_TRACING_V2", "false")
+    )
+    LANGSMITH_API_KEY: str = os.getenv("LANGSMITH_API_KEY") or os.getenv(
+        "LANGCHAIN_API_KEY", ""
+    )
+    LANGSMITH_PROJECT: str = os.getenv("LANGSMITH_PROJECT") or os.getenv(
+        "LANGCHAIN_PROJECT", "booking-agent"
+    )
+    LANGSMITH_ENDPOINT: str = os.getenv("LANGSMITH_ENDPOINT") or os.getenv(
+        "LANGCHAIN_ENDPOINT", ""
+    )
 
     # LLM 调用保护：单请求超时、SDK 重试次数、并发上限、排队等待上限、熔断阈值与冷却
     LLM_TIMEOUT_SECONDS: int = int(os.getenv("LLM_TIMEOUT_SECONDS", "15"))

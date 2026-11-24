@@ -16,3 +16,4 @@ langgraph==1.2.12
 langchain==1.4.6
 langchain-core==1.6.12
 langchain-deepseek==1.1.1
+langsmith==0.14.11

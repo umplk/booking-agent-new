@@ -15,6 +15,7 @@ from app.agent.tools import (
     list_scenarios,
     query_availability,
 )
+from app.agent.tracing import annotate_intent
 from app.database import SessionLocal
 from app.models.resource import Resource
 from app.models.scenario import Scenario
@@ -170,9 +171,11 @@ def route_intent(state: dict) -> dict:
     if state.get("pending_confirmation"):
         text = _last_human_text(state)
         if _is_affirmative(text):
+            annotate_intent(state.get("intent") or "confirm", False)
             return {"pending_confirmation": False, "confirmed": True, "reply": ""}
         if _is_negative(text):
             reply = "好的，已取消本次操作。"
+            annotate_intent("chitchat", False)
             return {
                 "pending_confirmation": False,
                 "confirmed": False,
@@ -187,6 +190,7 @@ def route_intent(state: dict) -> dict:
         text = _last_human_text(state)
         matched = _match_clarified_intent(text)
         if matched:
+            annotate_intent(matched, False)
             return {
                 "pending_clarification": False,
                 "intent_degraded": False,
@@ -197,6 +201,7 @@ def route_intent(state: dict) -> dict:
             "请直接回复：1 预约 / 2 查询空闲 / 3 取消预约 / "
             "4 查看我的预约 / 5 查看场景。"
         )
+        annotate_intent("chitchat", False)
         return {
             "pending_clarification": False,
             "intent_degraded": False,
@@ -211,6 +216,7 @@ def route_intent(state: dict) -> dict:
     intent = apply_prev_intent(raw_intent, prev_intent, state.get("missing"))
     if degraded and raw_intent == intent and intent in _CLARIFY_INTENTS:
         record_fallback("clarify", "intent_degraded", {"guessed_intent": intent})
+        annotate_intent(intent, True)
         return {
             "intent": intent,
             "intent_degraded": True,
@@ -220,12 +226,14 @@ def route_intent(state: dict) -> dict:
         }
     if intent == "chitchat":
         reply = chitchat_reply(text)
+        annotate_intent(intent, degraded)
         return {
             "intent": intent,
             "intent_degraded": degraded,
             "reply": reply,
             "messages": [AIMessage(content=reply)],
         }
+    annotate_intent(intent, degraded)
     return {"intent": intent, "intent_degraded": degraded, "reply": ""}
 
 

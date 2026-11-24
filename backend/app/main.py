@@ -7,6 +7,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import inspect, text
 from sqlalchemy.exc import IntegrityError
 
+from app.agent.tracing import configure_tracing
 from app.config import settings
 from app.database import Base, engine, SessionLocal
 from app.models import User, Scenario, Resource, Reservation  # noqa: F401  确保模型被注册
@@ -87,6 +88,7 @@ def _relax_user_role_constraint() -> None:
 async def lifespan(app: FastAPI):
     validate_jwt_config()
     warn_default_credentials()
+    configure_tracing()
     init_token_store()
     Base.metadata.create_all(bind=engine)
     _ensure_schema_columns()

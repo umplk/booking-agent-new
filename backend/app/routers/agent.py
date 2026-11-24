@@ -9,6 +9,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 from pydantic import BaseModel, Field
 
 from app.agent.graph import graph
+from app.agent.tracing import build_trace_config
 from app.models.user import User
 from app.utils.deps import get_current_admin, get_current_user
 from app.utils.fallback_metrics import record_fallback, snapshot
@@ -30,7 +31,10 @@ async def chat(req: ChatRequest, current_user: User = Depends(get_current_user))
     user_id = current_user.id
 
     async def event_stream():
-        config = {"configurable": {"thread_id": session_id, "user_id": user_id}}
+        config = {
+            "configurable": {"thread_id": session_id, "user_id": user_id},
+            **build_trace_config(session_id, user_id),
+        }
         try:
             result = await graph.ainvoke(
                 {"messages": [HumanMessage(content=req.message)]},
