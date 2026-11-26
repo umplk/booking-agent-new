@@ -50,9 +50,13 @@ def predict(row, engine):
     return got
 
 
-def run_suite(rows, engine):
+def run_suite(rows, engine, label="", progress_every=20):
     results = [None] * len(rows)
-    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+    if not rows:
+        return results
+    pool = ThreadPoolExecutor(max_workers=MAX_WORKERS)
+    done = 0
+    try:
         future_to_idx = {pool.submit(predict, row, engine): i for i, row in enumerate(rows)}
         for fut in as_completed(future_to_idx):
             idx = future_to_idx[fut]
@@ -60,6 +64,15 @@ def run_suite(rows, engine):
                 results[idx] = fut.result()
             except Exception as exc:
                 results[idx] = f"<error:{exc}>"
+            done += 1
+            if progress_every and (done % progress_every == 0 or done == len(rows)):
+                print(f"  [{label}] 进度 {done}/{len(rows)}", flush=True)
+    except KeyboardInterrupt:
+        pool.shutdown(wait=False, cancel_futures=True)
+        print(f"\n[{label}] 已中断，未写快照。重跑同一条命令即可（建议先加 --limit 10 验证连通）。", flush=True)
+        raise SystemExit(130)
+    finally:
+        pool.shutdown(wait=False)
     return results
 
 
@@ -183,6 +196,12 @@ def main():
         default="",
         help="把结果快照写成 JSON，例如 ../eval/snapshots/intent-baseline.json",
     )
+    parser.add_argument(
+        "--limit",
+        type=int,
+        default=0,
+        help="每个 split 只跑前 N 条，0 表示全部；先用 --limit 10 验证 DeepSeek 连通",
+    )
     args = parser.parse_args()
 
     rows = load_cases()
@@ -191,9 +210,11 @@ def main():
     start = time.time()
     for split in splits:
         subset = [r for r in rows if r["split"] == split]
+        if args.limit > 0:
+            subset = subset[: args.limit]
         if split == "test" and args.split == "all":
             print("\n注意：test 集只用于最终验收，不要据此回头调 prompt。")
-        results = run_suite(subset, args.engine)
+        results = run_suite(subset, args.engine, label=split, progress_every=10)
         report(split, subset, results, args.show_error, args.engine)
         snapshots.append(build_snapshot(split, subset, results, args.engine))
     total_duration = time.time() - start
@@ -214,6 +235,7 @@ def main():
             "model": settings.DEEPSEEK_MODEL,
             "engine": args.engine,
             "workers": MAX_WORKERS,
+            "limit": args.limit,
             "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
             "duration_sec": round(total_duration, 2),
             "splits": snapshots,

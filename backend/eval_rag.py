@@ -302,8 +302,11 @@ def main():
 
     started = time.time()
     results = [None] * len(executed)
-    if args.workers > 1:
-        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+    total = len(executed)
+    pool = ThreadPoolExecutor(max_workers=args.workers) if args.workers > 1 else None
+    done = 0
+    try:
+        if pool is not None:
             future_to_idx = {
                 pool.submit(run_case, row, args, uid): i for i, row in enumerate(executed)
             }
@@ -323,22 +326,36 @@ def main():
                         "passed": False,
                         "point_recall": 0.0,
                     }
-    else:
-        for i, row in enumerate(executed):
-            try:
-                results[i] = run_case(row, args, uid)
-            except Exception as exc:
-                results[i] = {
-                    "id": row["id"],
-                    "query": row["query"],
-                    "category": row["category"],
-                    "scope": row["scope"],
-                    "should_abstain": (row.get("should_abstain") or "").strip().lower() == "true",
-                    "answer": f"<error:{exc}>",
-                    "latency_sec": None,
-                    "passed": False,
-                    "point_recall": 0.0,
-                }
+                done += 1
+                if done % 5 == 0 or done == total:
+                    print(f"  进度 {done}/{total}", flush=True)
+        else:
+            for i, row in enumerate(executed):
+                try:
+                    results[i] = run_case(row, args, uid)
+                except Exception as exc:
+                    results[i] = {
+                        "id": row["id"],
+                        "query": row["query"],
+                        "category": row["category"],
+                        "scope": row["scope"],
+                        "should_abstain": (row.get("should_abstain") or "").strip().lower() == "true",
+                        "answer": f"<error:{exc}>",
+                        "latency_sec": None,
+                        "passed": False,
+                        "point_recall": 0.0,
+                    }
+                done += 1
+                if done % 5 == 0 or done == total:
+                    print(f"  进度 {done}/{total}", flush=True)
+    except KeyboardInterrupt:
+        if pool is not None:
+            pool.shutdown(wait=False, cancel_futures=True)
+        print("\n已中断，未写快照。重跑同一条命令即可（建议先加 --limit 5 验证连通）。", flush=True)
+        raise SystemExit(130)
+    finally:
+        if pool is not None:
+            pool.shutdown(wait=False)
     duration = time.time() - started
 
     metrics = report(results, skipped, args.engine, args.pipeline)
