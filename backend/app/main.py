@@ -10,7 +10,7 @@ from sqlalchemy.exc import IntegrityError
 from app.agent.tracing import configure_tracing
 from app.config import settings
 from app.database import Base, engine, SessionLocal
-from app.models import User, Scenario, Resource, Reservation  # noqa: F401  确保模型被注册
+from app.models import User, Scenario, Resource, Reservation, Knowledge  # noqa: F401  确保模型被注册
 from app.utils.security import get_password_hash
 from app.utils.startup_checks import validate_jwt_config, warn_default_credentials
 from app.utils.token_store import init_token_store

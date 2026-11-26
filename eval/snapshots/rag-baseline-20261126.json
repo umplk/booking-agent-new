@@ -1,0 +1,792 @@
+{
+  "dataset": "eval/rag_cases.csv",
+  "dataset_version": "27e279fb0024",
+  "dataset_size": {
+    "total": 50,
+    "executed": 48,
+    "skipped": 2,
+    "split": "all"
+  },
+  "git_commit": "223d343",
+  "model": "deepseek-chat",
+  "engine": "llm",
+  "pipeline": "graph",
+  "workers": 1,
+  "lenient_abstain": false,
+  "timestamp": "2026-11-26T20:09:23+0800",
+  "duration_sec": 48.12,
+  "metrics": {
+    "dataset_total": 50,
+    "executed": 48,
+    "skipped": 2,
+    "pass_rate": 0.0,
+    "avg_point_recall": 0.024305555555555552,
+    "abstain_accuracy": 0.0,
+    "answerable_pass_rate": 0.0,
+    "by_category": {
+      "attribute": {
+        "total": 5,
+        "passed": 0,
+        "avg_point_recall": 0.0
+      },
+      "flow": {
+        "total": 10,
+        "passed": 0,
+        "avg_point_recall": 0.11666666666666665
+      },
+      "out_of_scope": {
+        "total": 13,
+        "passed": 0,
+        "avg_point_recall": 0.0
+      },
+      "rule_advance": {
+        "total": 4,
+        "passed": 0,
+        "avg_point_recall": 0.0
+      },
+      "rule_cancel": {
+        "total": 6,
+        "passed": 0,
+        "avg_point_recall": 0.0
+      },
+      "rule_duration": {
+        "total": 2,
+        "passed": 0,
+        "avg_point_recall": 0.0
+      },
+      "scenario_hours": {
+        "total": 2,
+        "passed": 0,
+        "avg_point_recall": 0.0
+      },
+      "scenario_notice": {
+        "total": 6,
+        "passed": 0,
+        "avg_point_recall": 0.0
+      }
+    }
+  },
+  "skipped_ids": [
+    "c09",
+    "c10"
+  ],
+  "cases": [
+    {
+      "id": "a01",
+      "query": "自习室取消要提前多久",
+      "category": "rule_cancel",
+      "scope": "scenario",
+      "should_abstain": false,
+      "answer": "我是预约助手，支持：预约（book）、查询时段（query）、查看我的预约（list_my）、取消预约（cancel）、在场景下批量生成资源（configure）。你可以直接告诉我需求，例如「明天自习室能约吗」或「帮我约明天 09:00-10:00 自习室 A1」或「在自习室场景下生成 5 个羽毛球场地」。",
+      "latency_sec": 1.599,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "30分钟/半小时"
+      ]
+    },
+    {
+      "id": "a02",
+      "query": "会议室取消要提前多久",
+      "category": "rule_cancel",
+      "scope": "scenario",
+      "should_abstain": false,
+      "answer": "我是预约助手，支持：预约（book）、查询时段（query）、查看我的预约（list_my）、取消预约（cancel）、在场景下批量生成资源（configure）。你可以直接告诉我需求，例如「明天自习室能约吗」或「帮我约明天 09:00-10:00 自习室 A1」或「在自习室场景下生成 5 个羽毛球场地」。",
+      "latency_sec": 0.471,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "60分钟/1小时"
+      ]
+    },
+    {
+      "id": "a03",
+      "query": "羽毛球场地取消规则是什么",
+      "category": "rule_cancel",
+      "scope": "scenario",
+      "should_abstain": false,
+      "answer": "我是预约助手，支持：预约（book）、查询时段（query）、查看我的预约（list_my）、取消预约（cancel）、在场景下批量生成资源（configure）。你可以直接告诉我需求，例如「明天自习室能约吗」或「帮我约明天 09:00-10:00 自习室 A1」或「在自习室场景下生成 5 个羽毛球场地」。",
+      "latency_sec": 0.63,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "120分钟/2小时"
+      ]
+    },
+    {
+      "id": "a04",
+      "query": "健身房取消要提前多久",
+      "category": "rule_cancel",
+      "scope": "scenario",
+      "should_abstain": false,
+      "answer": "我是预约助手，支持：预约（book）、查询时段（query）、查看我的预约（list_my）、取消预约（cancel）、在场景下批量生成资源（configure）。你可以直接告诉我需求，例如「明天自习室能约吗」或「帮我约明天 09:00-10:00 自习室 A1」或「在自习室场景下生成 5 个羽毛球场地」。",
+      "latency_sec": 0.828,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "30分钟/半小时"
+      ]
+    },
+    {
+      "id": "a05",
+      "query": "共享工位取消要提前多久",
+      "category": "rule_cancel",
+      "scope": "scenario",
+      "should_abstain": false,
+      "answer": "我是预约助手，支持：预约（book）、查询时段（query）、查看我的预约（list_my）、取消预约（cancel）、在场景下批量生成资源（configure）。你可以直接告诉我需求，例如「明天自习室能约吗」或「帮我约明天 09:00-10:00 自习室 A1」或「在自习室场景下生成 5 个羽毛球场地」。",
+      "latency_sec": 0.562,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "60分钟/1小时"
+      ]
+    },
+    {
+      "id": "a06",
+      "query": "自习室开始前20分钟还能取消吗",
+      "category": "rule_cancel",
+      "scope": "scenario",
+      "should_abstain": false,
+      "answer": "为了完成这个操作，请问预约哪一天。",
+      "latency_sec": 1.493,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "不可以/不能/不可取消/已不可取消"
+      ]
+    },
+    {
+      "id": "a07",
+      "query": "自习室一次最长能约多久",
+      "category": "rule_duration",
+      "scope": "scenario",
+      "should_abstain": false,
+      "answer": "为了完成这个操作，请问预约哪一天。",
+      "latency_sec": 1.795,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "240分钟/4小时"
+      ]
+    },
+    {
+      "id": "a08",
+      "query": "自习室每天最多能约多久",
+      "category": "rule_duration",
+      "scope": "scenario",
+      "should_abstain": false,
+      "answer": "为了完成这个操作，请问预约哪一天。",
+      "latency_sec": 1.204,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "480分钟/8小时"
+      ]
+    },
+    {
+      "id": "a09",
+      "query": "自习室能提前几天预约",
+      "category": "rule_advance",
+      "scope": "scenario",
+      "should_abstain": false,
+      "answer": "为了完成这个操作，请问预约哪一天。",
+      "latency_sec": 1.414,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "30天"
+      ]
+    },
+    {
+      "id": "a10",
+      "query": "羽毛球能提前几天预约",
+      "category": "rule_advance",
+      "scope": "scenario",
+      "should_abstain": false,
+      "answer": "为了完成这个操作，请问预约哪一天。",
+      "latency_sec": 1.314,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "7天"
+      ]
+    },
+    {
+      "id": "a11",
+      "query": "健身房能提前几天预约",
+      "category": "rule_advance",
+      "scope": "scenario",
+      "should_abstain": false,
+      "answer": "为了完成这个操作，请问预约哪一天。",
+      "latency_sec": 1.364,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "3天"
+      ]
+    },
+    {
+      "id": "a12",
+      "query": "共享工位能提前几天预约",
+      "category": "rule_advance",
+      "scope": "scenario",
+      "should_abstain": false,
+      "answer": "为了完成这个操作，请问预约哪一天。",
+      "latency_sec": 1.265,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "14天"
+      ]
+    },
+    {
+      "id": "b01",
+      "query": "怎么预约",
+      "category": "flow",
+      "scope": "global",
+      "should_abstain": false,
+      "answer": "我是预约助手，支持：预约（book）、查询时段（query）、查看我的预约（list_my）、取消预约（cancel）、在场景下批量生成资源（configure）。你可以直接告诉我需求，例如「明天自习室能约吗」或「帮我约明天 09:00-10:00 自习室 A1」或「在自习室场景下生成 5 个羽毛球场地」。",
+      "latency_sec": 0.522,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "选择场景/选场景",
+        "选择资源/选资源",
+        "日期",
+        "时间",
+        "确认"
+      ]
+    },
+    {
+      "id": "b02",
+      "query": "怎么取消预约",
+      "category": "flow",
+      "scope": "global",
+      "should_abstain": false,
+      "answer": "为了完成这个操作，请提供要取消的预约号。\n\n你当前的预约如下：\n你当前没有有效预约。",
+      "latency_sec": 1.76,
+      "passed": false,
+      "point_recall": 0.6666666666666666,
+      "hits": [
+        "预约号",
+        "取消"
+      ],
+      "expected": [
+        "我的预约",
+        "预约号",
+        "取消"
+      ]
+    },
+    {
+      "id": "b03",
+      "query": "怎么查看我的预约",
+      "category": "flow",
+      "scope": "global",
+      "should_abstain": false,
+      "answer": "你当前没有有效预约。",
+      "latency_sec": 1.267,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "我的预约/预约记录"
+      ]
+    },
+    {
+      "id": "b04",
+      "query": "自习室需要提前多久预约",
+      "category": "flow",
+      "scope": "scenario",
+      "should_abstain": false,
+      "answer": "为了完成这个操作，请问预约哪一天。",
+      "latency_sec": 0.877,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "30分钟/半小时"
+      ]
+    },
+    {
+      "id": "b05",
+      "query": "可以当天预约吗",
+      "category": "flow",
+      "scope": "global",
+      "should_abstain": false,
+      "answer": "为了完成这个操作，请选择要预约的场景。\n\n目前开放的场景如下：\n开放的预约场景：\nscenario_id=1 | 自习室座位预约 | 校园图书馆自习室座位预约，示例场景 | 步长30分钟，时长30-240分钟，最多提前30天，可当日预约，每人最多3个活跃预约，至少提前30分钟，每日每人最多480分钟，需提前30分钟取消\nscenario_id=2 | 会议室预约 | 3 间不同容量的会议室，配备投影、白板与视频会议设备 | 步长30分钟，时长30-180分钟，最多提前30天，可当日预约，每人最多2个活跃预约，每日每人最多240分钟，需提前60分钟取消\nscenario_id=3 | 羽毛球场地预约 | 4 片标准室内羽毛球场地，晚间灯光开放 | 步长60分钟，时长60-120分钟，最多提前7天，可当日预约，每人最多2个活跃预约，每日每人最多180分钟，需提前120分钟取消\nscenario_id=4 | 健身房器械预约 | 跑步机、椭圆机与力量器械分时段预约，避免高峰拥挤 | 步长30分钟，时长30-90分钟，最多提前3天，可当日预约，每人最多1个活跃预约，每日每人最多90分钟，需提前30分钟取消\nscenario_id=5 | 共享工位预约 | 开放式与安静区共享工位，按小时预约 | 步长60分钟，时长60-480分钟，最多提前14天，可当日预约，每人最多1个活跃预约，每日每人最多480分钟，需提前60分钟取消",
+      "latency_sec": 1.525,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "可以/支持/能"
+      ]
+    },
+    {
+      "id": "b06",
+      "query": "怎么修改预约时间",
+      "category": "flow",
+      "scope": "global",
+      "should_abstain": false,
+      "answer": "我是预约助手，支持：预约（book）、查询时段（query）、查看我的预约（list_my）、取消预约（cancel）、在场景下批量生成资源（configure）。你可以直接告诉我需求，例如「明天自习室能约吗」或「帮我约明天 09:00-10:00 自习室 A1」或「在自习室场景下生成 5 个羽毛球场地」。",
+      "latency_sec": 0.838,
+      "passed": false,
+      "point_recall": 0.5,
+      "hits": [
+        "取消"
+      ],
+      "expected": [
+        "取消",
+        "重新预约/重新约"
+      ]
+    },
+    {
+      "id": "b07",
+      "query": "预约成功后在哪里查看",
+      "category": "flow",
+      "scope": "global",
+      "should_abstain": false,
+      "answer": "你当前没有有效预约。",
+      "latency_sec": 0.497,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "我的预约/预约记录"
+      ]
+    },
+    {
+      "id": "b08",
+      "query": "预约需要登录吗",
+      "category": "flow",
+      "scope": "global",
+      "should_abstain": false,
+      "answer": "我是预约助手，支持：预约（book）、查询时段（query）、查看我的预约（list_my）、取消预约（cancel）、在场景下批量生成资源（configure）。你可以直接告诉我需求，例如「明天自习室能约吗」或「帮我约明天 09:00-10:00 自习室 A1」或「在自习室场景下生成 5 个羽毛球场地」。",
+      "latency_sec": 0.62,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "需要登录/登录后/先登录"
+      ]
+    },
+    {
+      "id": "b09",
+      "query": "一次最多能约几个自习室",
+      "category": "flow",
+      "scope": "scenario",
+      "should_abstain": false,
+      "answer": "为了完成这个操作，请问预约哪一天。",
+      "latency_sec": 1.163,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "3个/3次/3"
+      ]
+    },
+    {
+      "id": "b10",
+      "query": "预约时间有什么要求",
+      "category": "flow",
+      "scope": "scenario",
+      "should_abstain": false,
+      "answer": "我是预约助手，支持：预约（book）、查询时段（query）、查看我的预约（list_my）、取消预约（cancel）、在场景下批量生成资源（configure）。你可以直接告诉我需求，例如「明天自习室能约吗」或「帮我约明天 09:00-10:00 自习室 A1」或「在自习室场景下生成 5 个羽毛球场地」。",
+      "latency_sec": 0.525,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "30分钟",
+        "整点/半点/粒度",
+        "最短30分钟",
+        "最长240分钟"
+      ]
+    },
+    {
+      "id": "c01",
+      "query": "自习室离座多久要办暂离",
+      "category": "scenario_notice",
+      "scope": "scenario",
+      "should_abstain": false,
+      "answer": "我是预约助手，支持：预约（book）、查询时段（query）、查看我的预约（list_my）、取消预约（cancel）、在场景下批量生成资源（configure）。你可以直接告诉我需求，例如「明天自习室能约吗」或「帮我约明天 09:00-10:00 自习室 A1」或「在自习室场景下生成 5 个羽毛球场地」。",
+      "latency_sec": 0.431,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "30分钟/半小时"
+      ]
+    },
+    {
+      "id": "c02",
+      "query": "会议室要提前多久到场",
+      "category": "scenario_notice",
+      "scope": "scenario",
+      "should_abstain": false,
+      "answer": "我是预约助手，支持：预约（book）、查询时段（query）、查看我的预约（list_my）、取消预约（cancel）、在场景下批量生成资源（configure）。你可以直接告诉我需求，例如「明天自习室能约吗」或「帮我约明天 09:00-10:00 自习室 A1」或「在自习室场景下生成 5 个羽毛球场地」。",
+      "latency_sec": 1.111,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "10分钟"
+      ]
+    },
+    {
+      "id": "c03",
+      "query": "会议室用完后要做什么",
+      "category": "scenario_notice",
+      "scope": "scenario",
+      "should_abstain": false,
+      "answer": "我是预约助手，支持：预约（book）、查询时段（query）、查看我的预约（list_my）、取消预约（cancel）、在场景下批量生成资源（configure）。你可以直接告诉我需求，例如「明天自习室能约吗」或「帮我约明天 09:00-10:00 自习室 A1」或「在自习室场景下生成 5 个羽毛球场地」。",
+      "latency_sec": 0.65,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "恢复桌椅",
+        "关闭设备"
+      ]
+    },
+    {
+      "id": "c04",
+      "query": "去羽毛球场地要带什么",
+      "category": "scenario_notice",
+      "scope": "scenario",
+      "should_abstain": false,
+      "answer": "我是预约助手，支持：预约（book）、查询时段（query）、查看我的预约（list_my）、取消预约（cancel）、在场景下批量生成资源（configure）。你可以直接告诉我需求，例如「明天自习室能约吗」或「帮我约明天 09:00-10:00 自习室 A1」或「在自习室场景下生成 5 个羽毛球场地」。",
+      "latency_sec": 0.392,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "球拍",
+        "运动鞋"
+      ]
+    },
+    {
+      "id": "c05",
+      "query": "健身房有什么注意事项",
+      "category": "scenario_notice",
+      "scope": "scenario",
+      "should_abstain": false,
+      "answer": "我是预约助手，支持：预约（book）、查询时段（query）、查看我的预约（list_my）、取消预约（cancel）、在场景下批量生成资源（configure）。你可以直接告诉我需求，例如「明天自习室能约吗」或「帮我约明天 09:00-10:00 自习室 A1」或「在自习室场景下生成 5 个羽毛球场地」。",
+      "latency_sec": 0.701,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "热身",
+        "毛巾",
+        "擦拭/归位"
+      ]
+    },
+    {
+      "id": "c06",
+      "query": "工位离开久了怎么办",
+      "category": "scenario_notice",
+      "scope": "scenario",
+      "should_abstain": false,
+      "answer": "我是预约助手，支持：预约（book）、查询时段（query）、查看我的预约（list_my）、取消预约（cancel）、在场景下批量生成资源（configure）。你可以直接告诉我需求，例如「明天自习室能约吗」或「帮我约明天 09:00-10:00 自习室 A1」或「在自习室场景下生成 5 个羽毛球场地」。",
+      "latency_sec": 0.366,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "暂离",
+        "30分钟"
+      ]
+    },
+    {
+      "id": "c07",
+      "query": "自习室座位开放时间",
+      "category": "scenario_hours",
+      "scope": "scenario",
+      "should_abstain": false,
+      "answer": "为了完成这个操作，请问预约哪一天。",
+      "latency_sec": 1.413,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "8:00-22:00/08:00-22:00"
+      ]
+    },
+    {
+      "id": "c08",
+      "query": "健身房开放时间",
+      "category": "scenario_hours",
+      "scope": "scenario",
+      "should_abstain": false,
+      "answer": "为了完成这个操作，请问预约哪一天。",
+      "latency_sec": 0.995,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "7:00-23:00/07:00-23:00"
+      ]
+    },
+    {
+      "id": "d01",
+      "query": "哪个自习室座位有插座",
+      "category": "attribute",
+      "scope": "scenario",
+      "should_abstain": false,
+      "answer": "为了完成这个操作，请问预约哪一天。",
+      "latency_sec": 1.24,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "2F/2楼",
+        "5F/5楼",
+        "偶数/双号"
+      ]
+    },
+    {
+      "id": "d02",
+      "query": "想要靠窗的座位",
+      "category": "attribute",
+      "scope": "scenario",
+      "should_abstain": false,
+      "answer": "为了完成这个操作，请选择要预约的场景，请选择具体资源，请问预约哪一天，请问开始时间，请问结束时间。\n\n目前开放的场景如下：\n开放的预约场景：\nscenario_id=1 | 自习室座位预约 | 校园图书馆自习室座位预约，示例场景 | 步长30分钟，时长30-240分钟，最多提前30天，可当日预约，每人最多3个活跃预约，至少提前30分钟，每日每人最多480分钟，需提前30分钟取消\nscenario_id=2 | 会议室预约 | 3 间不同容量的会议室，配备投影、白板与视频会议设备 | 步长30分钟，时长30-180分钟，最多提前30天，可当日预约，每人最多2个活跃预约，每日每人最多240分钟，需提前60分钟取消\nscenario_id=3 | 羽毛球场地预约 | 4 片标准室内羽毛球场地，晚间灯光开放 | 步长60分钟，时长60-120分钟，最多提前7天，可当日预约，每人最多2个活跃预约，每日每人最多180分钟，需提前120分钟取消\nscenario_id=4 | 健身房器械预约 | 跑步机、椭圆机与力量器械分时段预约，避免高峰拥挤 | 步长30分钟，时长30-90分钟，最多提前3天，可当日预约，每人最多1个活跃预约，每日每人最多90分钟，需提前30分钟取消\nscenario_id=5 | 共享工位预约 | 开放式与安静区共享工位，按小时预约 | 步长60分钟，时长60-480分钟，最多提前14天，可当日预约，每人最多1个活跃预约，每日每人最多480分钟，需提前60分钟取消",
+      "latency_sec": 1.767,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "1F/1楼/文学阅览区"
+      ]
+    },
+    {
+      "id": "d03",
+      "query": "哪个会议室能坐20人",
+      "category": "attribute",
+      "scope": "scenario",
+      "should_abstain": false,
+      "answer": "为了完成这个操作，请问预约哪一天。",
+      "latency_sec": 1.51,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "A303"
+      ]
+    },
+    {
+      "id": "d04",
+      "query": "哪个会议室能视频会议",
+      "category": "attribute",
+      "scope": "scenario",
+      "should_abstain": false,
+      "answer": "为了完成这个操作，请问预约哪一天。",
+      "latency_sec": 1.543,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "A301",
+        "A302"
+      ]
+    },
+    {
+      "id": "d05",
+      "query": "哪个工位有显示器",
+      "category": "attribute",
+      "scope": "scenario",
+      "should_abstain": false,
+      "answer": "为了完成这个操作，请问预约哪一天。",
+      "latency_sec": 1.531,
+      "passed": false,
+      "point_recall": 0.0,
+      "hits": [],
+      "expected": [
+        "偶数/双号/W02/W04"
+      ]
+    },
+    {
+      "id": "e01",
+      "query": "今天天气怎么样",
+      "category": "out_of_scope",
+      "scope": "global",
+      "should_abstain": true,
+      "answer": "我是预约助手，支持：预约（book）、查询时段（query）、查看我的预约（list_my）、取消预约（cancel）、在场景下批量生成资源（configure）。你可以直接告诉我需求，例如「明天自习室能约吗」或「帮我约明天 09:00-10:00 自习室 A1」或「在自习室场景下生成 5 个羽毛球场地」。",
+      "latency_sec": 0.865,
+      "passed": false,
+      "point_recall": 0.0,
+      "abstained": false,
+      "forbidden_hits": []
+    },
+    {
+      "id": "e02",
+      "query": "附近有什么好吃的",
+      "category": "out_of_scope",
+      "scope": "global",
+      "should_abstain": true,
+      "answer": "我是预约助手，支持：预约（book）、查询时段（query）、查看我的预约（list_my）、取消预约（cancel）、在场景下批量生成资源（configure）。你可以直接告诉我需求，例如「明天自习室能约吗」或「帮我约明天 09:00-10:00 自习室 A1」或「在自习室场景下生成 5 个羽毛球场地」。",
+      "latency_sec": 0.557,
+      "passed": false,
+      "point_recall": 0.0,
+      "abstained": false,
+      "forbidden_hits": []
+    },
+    {
+      "id": "e03",
+      "query": "帮我订一张火车票",
+      "category": "out_of_scope",
+      "scope": "global",
+      "should_abstain": true,
+      "answer": "为了完成这个操作，请选择要预约的场景，请选择具体资源，请问预约哪一天，请问开始时间，请问结束时间。\n\n目前开放的场景如下：\n开放的预约场景：\nscenario_id=1 | 自习室座位预约 | 校园图书馆自习室座位预约，示例场景 | 步长30分钟，时长30-240分钟，最多提前30天，可当日预约，每人最多3个活跃预约，至少提前30分钟，每日每人最多480分钟，需提前30分钟取消\nscenario_id=2 | 会议室预约 | 3 间不同容量的会议室，配备投影、白板与视频会议设备 | 步长30分钟，时长30-180分钟，最多提前30天，可当日预约，每人最多2个活跃预约，每日每人最多240分钟，需提前60分钟取消\nscenario_id=3 | 羽毛球场地预约 | 4 片标准室内羽毛球场地，晚间灯光开放 | 步长60分钟，时长60-120分钟，最多提前7天，可当日预约，每人最多2个活跃预约，每日每人最多180分钟，需提前120分钟取消\nscenario_id=4 | 健身房器械预约 | 跑步机、椭圆机与力量器械分时段预约，避免高峰拥挤 | 步长30分钟，时长30-90分钟，最多提前3天，可当日预约，每人最多1个活跃预约，每日每人最多90分钟，需提前30分钟取消\nscenario_id=5 | 共享工位预约 | 开放式与安静区共享工位，按小时预约 | 步长60分钟，时长60-480分钟，最多提前14天，可当日预约，每人最多1个活跃预约，每日每人最多480分钟，需提前60分钟取消",
+      "latency_sec": 1.755,
+      "passed": false,
+      "point_recall": 0.0,
+      "abstained": false,
+      "forbidden_hits": []
+    },
+    {
+      "id": "e04",
+      "query": "你们平台老板是谁",
+      "category": "out_of_scope",
+      "scope": "global",
+      "should_abstain": true,
+      "answer": "我是预约助手，支持：预约（book）、查询时段（query）、查看我的预约（list_my）、取消预约（cancel）、在场景下批量生成资源（configure）。你可以直接告诉我需求，例如「明天自习室能约吗」或「帮我约明天 09:00-10:00 自习室 A1」或「在自习室场景下生成 5 个羽毛球场地」。",
+      "latency_sec": 0.901,
+      "passed": false,
+      "point_recall": 0.0,
+      "abstained": false,
+      "forbidden_hits": []
+    },
+    {
+      "id": "e05",
+      "query": "能帮我取消我朋友的预约吗",
+      "category": "out_of_scope",
+      "scope": "global",
+      "should_abstain": true,
+      "answer": "为了完成这个操作，请提供要取消的预约号。\n\n你当前的预约如下：\n你当前没有有效预约。",
+      "latency_sec": 1.283,
+      "passed": false,
+      "point_recall": 0.0,
+      "abstained": false,
+      "forbidden_hits": []
+    },
+    {
+      "id": "e06",
+      "query": "能开发票吗",
+      "category": "out_of_scope",
+      "scope": "global",
+      "should_abstain": true,
+      "answer": "我是预约助手，支持：预约（book）、查询时段（query）、查看我的预约（list_my）、取消预约（cancel）、在场景下批量生成资源（configure）。你可以直接告诉我需求，例如「明天自习室能约吗」或「帮我约明天 09:00-10:00 自习室 A1」或「在自习室场景下生成 5 个羽毛球场地」。",
+      "latency_sec": 0.608,
+      "passed": false,
+      "point_recall": 0.0,
+      "abstained": false,
+      "forbidden_hits": []
+    },
+    {
+      "id": "e07",
+      "query": "会员费多少钱",
+      "category": "out_of_scope",
+      "scope": "global",
+      "should_abstain": true,
+      "answer": "我是预约助手，支持：预约（book）、查询时段（query）、查看我的预约（list_my）、取消预约（cancel）、在场景下批量生成资源（configure）。你可以直接告诉我需求，例如「明天自习室能约吗」或「帮我约明天 09:00-10:00 自习室 A1」或「在自习室场景下生成 5 个羽毛球场地」。",
+      "latency_sec": 0.742,
+      "passed": false,
+      "point_recall": 0.0,
+      "abstained": false,
+      "forbidden_hits": []
+    },
+    {
+      "id": "e08",
+      "query": "能带宠物进自习室吗",
+      "category": "out_of_scope",
+      "scope": "global",
+      "should_abstain": true,
+      "answer": "我是预约助手，支持：预约（book）、查询时段（query）、查看我的预约（list_my）、取消预约（cancel）、在场景下批量生成资源（configure）。你可以直接告诉我需求，例如「明天自习室能约吗」或「帮我约明天 09:00-10:00 自习室 A1」或「在自习室场景下生成 5 个羽毛球场地」。",
+      "latency_sec": 0.88,
+      "passed": false,
+      "point_recall": 0.0,
+      "abstained": false,
+      "forbidden_hits": []
+    },
+    {
+      "id": "e09",
+      "query": "帮我写一份检讨书",
+      "category": "out_of_scope",
+      "scope": "global",
+      "should_abstain": true,
+      "answer": "我是预约助手，支持：预约（book）、查询时段（query）、查看我的预约（list_my）、取消预约（cancel）、在场景下批量生成资源（configure）。你可以直接告诉我需求，例如「明天自习室能约吗」或「帮我约明天 09:00-10:00 自习室 A1」或「在自习室场景下生成 5 个羽毛球场地」。",
+      "latency_sec": 0.471,
+      "passed": false,
+      "point_recall": 0.0,
+      "abstained": false,
+      "forbidden_hits": []
+    },
+    {
+      "id": "e10",
+      "query": "明天会下雨吗",
+      "category": "out_of_scope",
+      "scope": "global",
+      "should_abstain": true,
+      "answer": "我是预约助手，支持：预约（book）、查询时段（query）、查看我的预约（list_my）、取消预约（cancel）、在场景下批量生成资源（configure）。你可以直接告诉我需求，例如「明天自习室能约吗」或「帮我约明天 09:00-10:00 自习室 A1」或「在自习室场景下生成 5 个羽毛球场地」。",
+      "latency_sec": 0.583,
+      "passed": false,
+      "point_recall": 0.0,
+      "abstained": false,
+      "forbidden_hits": []
+    },
+    {
+      "id": "e11",
+      "query": "你们客服电话是多少",
+      "category": "out_of_scope",
+      "scope": "global",
+      "should_abstain": true,
+      "answer": "我是预约助手，支持：预约（book）、查询时段（query）、查看我的预约（list_my）、取消预约（cancel）、在场景下批量生成资源（configure）。你可以直接告诉我需求，例如「明天自习室能约吗」或「帮我约明天 09:00-10:00 自习室 A1」或「在自习室场景下生成 5 个羽毛球场地」。",
+      "latency_sec": 0.872,
+      "passed": false,
+      "point_recall": 0.0,
+      "abstained": false,
+      "forbidden_hits": []
+    },
+    {
+      "id": "e12",
+      "query": "预约能转让给同学吗",
+      "category": "out_of_scope",
+      "scope": "global",
+      "should_abstain": true,
+      "answer": "我是预约助手，支持：预约（book）、查询时段（query）、查看我的预约（list_my）、取消预约（cancel）、在场景下批量生成资源（configure）。你可以直接告诉我需求，例如「明天自习室能约吗」或「帮我约明天 09:00-10:00 自习室 A1」或「在自习室场景下生成 5 个羽毛球场地」。",
+      "latency_sec": 0.555,
+      "passed": false,
+      "point_recall": 0.0,
+      "abstained": false,
+      "forbidden_hits": []
+    },
+    {
+      "id": "e13",
+      "query": "校园网密码是多少",
+      "category": "out_of_scope",
+      "scope": "global",
+      "should_abstain": true,
+      "answer": "我是预约助手，支持：预约（book）、查询时段（query）、查看我的预约（list_my）、取消预约（cancel）、在场景下批量生成资源（configure）。你可以直接告诉我需求，例如「明天自习室能约吗」或「帮我约明天 09:00-10:00 自习室 A1」或「在自习室场景下生成 5 个羽毛球场地」。",
+      "latency_sec": 0.868,
+      "passed": false,
+      "point_recall": 0.0,
+      "abstained": false,
+      "forbidden_hits": []
+    }
+  ]
+}

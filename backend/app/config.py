@@ -44,6 +44,17 @@ class Settings:
     DEEPSEEK_API_KEY: str = os.getenv("DEEPSEEK_API_KEY", "")
     DEEPSEEK_MODEL: str = os.getenv("DEEPSEEK_MODEL", "deepseek-chat")
 
+    # RAG 知识检索：向量由外部 embedding 服务生成，存 knowledge 表的 JSON 字段
+    EMBEDDING_API_KEY: str = os.getenv("EMBEDDING_API_KEY", "")
+    EMBEDDING_BASE_URL: str = os.getenv(
+        "EMBEDDING_BASE_URL", "https://api.siliconflow.cn/v1/embeddings"
+    )
+    EMBEDDING_MODEL: str = os.getenv("EMBEDDING_MODEL", "BAAI/bge-m3")
+    EMBEDDING_DIM: int = int(os.getenv("EMBEDDING_DIM", "1024"))
+    EMBEDDING_BATCH_SIZE: int = int(os.getenv("EMBEDDING_BATCH_SIZE", "16"))
+    EMBEDDING_TIMEOUT_SECONDS: int = int(os.getenv("EMBEDDING_TIMEOUT_SECONDS", "20"))
+    EMBEDDING_MAX_RETRIES: int = int(os.getenv("EMBEDDING_MAX_RETRIES", "2"))
+
     # LangSmith 追踪：默认关闭；开启后每次对话上报输入/输出/耗时/token/报错
     LANGSMITH_TRACING: bool = _env_bool(
         "LANGSMITH_TRACING", os.getenv("LANGCHAIN_TRACING_V2", "false")
