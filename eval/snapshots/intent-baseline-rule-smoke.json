@@ -1,0 +1,1591 @@
+{
+  "dataset": "eval/cases.csv",
+  "dataset_version": "94633c7c587c",
+  "dataset_size": {
+    "total": 210,
+    "dev": 147,
+    "test": 63
+  },
+  "git_commit": "99ae54f",
+  "model": "deepseek-chat",
+  "engine": "rule",
+  "workers": 8,
+  "timestamp": "2026-11-26T17:43:19+0800",
+  "duration_sec": 0.01,
+  "splits": [
+    {
+      "split": "dev",
+      "total": 147,
+      "correct": 93,
+      "accuracy": 0.6326530612244898,
+      "per_intent": {
+        "book": {
+          "support": 21,
+          "precision": 0.48,
+          "recall": 0.5714285714285714,
+          "f1": 0.5217391304347826
+        },
+        "query": {
+          "support": 21,
+          "precision": 0.8461538461538461,
+          "recall": 0.5238095238095238,
+          "f1": 0.6470588235294118
+        },
+        "cancel": {
+          "support": 21,
+          "precision": 0.9411764705882353,
+          "recall": 0.7619047619047619,
+          "f1": 0.8421052631578947
+        },
+        "list_my": {
+          "support": 21,
+          "precision": 1.0,
+          "recall": 0.5238095238095238,
+          "f1": 0.6875000000000001
+        },
+        "list_scenarios": {
+          "support": 21,
+          "precision": 0.5142857142857142,
+          "recall": 0.8571428571428571,
+          "f1": 0.6428571428571428
+        },
+        "configure": {
+          "support": 21,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5
+        },
+        "chitchat": {
+          "support": 21,
+          "precision": 0.46153846153846156,
+          "recall": 0.8571428571428571,
+          "f1": 0.6
+        }
+      },
+      "results": [
+        {
+          "id": "b01",
+          "text": "帮我约明天9:00-10:00的自习室A1",
+          "truth": "book",
+          "pred": "book",
+          "ok": true
+        },
+        {
+          "id": "b02",
+          "text": "我想订后天下午两点到四点的会议室",
+          "truth": "book",
+          "pred": "book",
+          "ok": true
+        },
+        {
+          "id": "b03",
+          "text": "周五晚上7点约个座位，学习两小时",
+          "truth": "book",
+          "pred": "book",
+          "ok": true
+        },
+        {
+          "id": "b04",
+          "text": "自习室场景明天约一下B1，9:00到11:00",
+          "truth": "book",
+          "pred": "list_scenarios",
+          "ok": false
+        },
+        {
+          "id": "b05",
+          "text": "我想预约明天上午的羽毛球场地",
+          "truth": "book",
+          "pred": "book",
+          "ok": true
+        },
+        {
+          "id": "b07",
+          "text": "给我订一间会议室，周四下午",
+          "truth": "book",
+          "pred": "book",
+          "ok": true
+        },
+        {
+          "id": "b08",
+          "text": "明天早上八点自习室A2占一下",
+          "truth": "book",
+          "pred": "chitchat",
+          "ok": false
+        },
+        {
+          "id": "b10",
+          "text": "订个健身房，明晚七点到八点半",
+          "truth": "book",
+          "pred": "book",
+          "ok": true
+        },
+        {
+          "id": "b11",
+          "text": "约一下周五的羽毛球场，两个小时",
+          "truth": "book",
+          "pred": "book",
+          "ok": true
+        },
+        {
+          "id": "b13",
+          "text": "后天空一个会议室，两小时就够",
+          "truth": "book",
+          "pred": "chitchat",
+          "ok": false
+        },
+        {
+          "id": "b14",
+          "text": "明晚七点，羽毛球，来两个小时",
+          "truth": "book",
+          "pred": "chitchat",
+          "ok": false
+        },
+        {
+          "id": "b15",
+          "text": "帮我占个座，明天下午",
+          "truth": "book",
+          "pred": "chitchat",
+          "ok": false
+        },
+        {
+          "id": "b17",
+          "text": "定个自习室座位，就明天早上",
+          "truth": "book",
+          "pred": "chitchat",
+          "ok": false
+        },
+        {
+          "id": "b18",
+          "text": "周六下午两点，健身房，练一个半小时",
+          "truth": "book",
+          "pred": "chitchat",
+          "ok": false
+        },
+        {
+          "id": "b20",
+          "text": "明天下午三点",
+          "truth": "book",
+          "pred": "book",
+          "ok": true
+        },
+        {
+          "id": "b22",
+          "text": "晚上七点",
+          "truth": "book",
+          "pred": "book",
+          "ok": true
+        },
+        {
+          "id": "b23",
+          "text": "帮我约个自息室，明天上午九点",
+          "truth": "book",
+          "pred": "book",
+          "ok": true
+        },
+        {
+          "id": "b25",
+          "text": "帮偶订个羽毛球厂，周五晚上七点",
+          "truth": "book",
+          "pred": "book",
+          "ok": true
+        },
+        {
+          "id": "b27",
+          "text": "约下礼拜二上午的自习室",
+          "truth": "book",
+          "pred": "book",
+          "ok": true
+        },
+        {
+          "id": "b29",
+          "text": "我要预约，场景是会议室，明天下午两点到四点",
+          "truth": "book",
+          "pred": "list_scenarios",
+          "ok": false
+        },
+        {
+          "id": "b30",
+          "text": "这个预约场景下，帮我订一个羽毛球场地，明晚七点",
+          "truth": "book",
+          "pred": "list_scenarios",
+          "ok": false
+        },
+        {
+          "id": "q01",
+          "text": "帮我查一下明天自习室还有空位吗",
+          "truth": "query",
+          "pred": "query",
+          "ok": true
+        },
+        {
+          "id": "q02",
+          "text": "查一下周三会议室的空闲时段",
+          "truth": "query",
+          "pred": "query",
+          "ok": true
+        },
+        {
+          "id": "q04",
+          "text": "今天晚上自习室还剩几个位置",
+          "truth": "query",
+          "pred": "query",
+          "ok": true
+        },
+        {
+          "id": "q05",
+          "text": "帮我看看周六有没有空的羽毛球场",
+          "truth": "query",
+          "pred": "query",
+          "ok": true
+        },
+        {
+          "id": "q07",
+          "text": "自习室场景明天下午还有位置吗",
+          "truth": "query",
+          "pred": "list_scenarios",
+          "ok": false
+        },
+        {
+          "id": "q08",
+          "text": "我预约前想看看周四下午会议室空不空",
+          "truth": "query",
+          "pred": "book",
+          "ok": false
+        },
+        {
+          "id": "q09",
+          "text": "明天早上自习室满了吗",
+          "truth": "query",
+          "pred": "chitchat",
+          "ok": false
+        },
+        {
+          "id": "q10",
+          "text": "周五晚上健身房还有空吗",
+          "truth": "query",
+          "pred": "query",
+          "ok": true
+        },
+        {
+          "id": "q12",
+          "text": "明天下午三点会议室有人订吗",
+          "truth": "query",
+          "pred": "book",
+          "ok": false
+        },
+        {
+          "id": "q13",
+          "text": "现在还能约自习室吗",
+          "truth": "query",
+          "pred": "book",
+          "ok": false
+        },
+        {
+          "id": "q14",
+          "text": "后天上午的会议室空着没",
+          "truth": "query",
+          "pred": "chitchat",
+          "ok": false
+        },
+        {
+          "id": "q15",
+          "text": "周六下午自习室还有没有位子",
+          "truth": "query",
+          "pred": "query",
+          "ok": true
+        },
+        {
+          "id": "q17",
+          "text": "周四晚上羽毛球馆有空场吗",
+          "truth": "query",
+          "pred": "chitchat",
+          "ok": false
+        },
+        {
+          "id": "q18",
+          "text": "我想知道明天健身房几点有空",
+          "truth": "query",
+          "pred": "chitchat",
+          "ok": false
+        },
+        {
+          "id": "q19",
+          "text": "下午三点呢",
+          "truth": "query",
+          "pred": "query",
+          "ok": true
+        },
+        {
+          "id": "q21",
+          "text": "自习室这个场景，明天下午有空位吗",
+          "truth": "query",
+          "pred": "list_scenarios",
+          "ok": false
+        },
+        {
+          "id": "q22",
+          "text": "帮我看看会议室场景周五下午的预约情况",
+          "truth": "query",
+          "pred": "list_scenarios",
+          "ok": false
+        },
+        {
+          "id": "q23",
+          "text": "这个预约时段还有空吗，明天九点自习室",
+          "truth": "query",
+          "pred": "query",
+          "ok": true
+        },
+        {
+          "id": "q25",
+          "text": "查下后天下午羽球馆空不空",
+          "truth": "query",
+          "pred": "query",
+          "ok": true
+        },
+        {
+          "id": "q27",
+          "text": "现在预约明天下午三点还有位置吗",
+          "truth": "query",
+          "pred": "query",
+          "ok": true
+        },
+        {
+          "id": "q30",
+          "text": "九点到十一点",
+          "truth": "query",
+          "pred": "query",
+          "ok": true
+        },
+        {
+          "id": "c02",
+          "text": "我不去了，帮我退掉明天的自习室",
+          "truth": "cancel",
+          "pred": "cancel",
+          "ok": true
+        },
+        {
+          "id": "c03",
+          "text": "把预约号12取消一下",
+          "truth": "cancel",
+          "pred": "cancel",
+          "ok": true
+        },
+        {
+          "id": "c04",
+          "text": "明天的会议室我去不了了，帮我取消",
+          "truth": "cancel",
+          "pred": "cancel",
+          "ok": true
+        },
+        {
+          "id": "c06",
+          "text": "帮我取消明天九点自习室A1的预约",
+          "truth": "cancel",
+          "pred": "cancel",
+          "ok": true
+        },
+        {
+          "id": "c08",
+          "text": "退掉周五的羽毛球场",
+          "truth": "cancel",
+          "pred": "cancel",
+          "ok": true
+        },
+        {
+          "id": "c09",
+          "text": "我明天有事，那个会议室帮我撤了",
+          "truth": "cancel",
+          "pred": "chitchat",
+          "ok": false
+        },
+        {
+          "id": "c10",
+          "text": "把昨晚订的自习室取消掉",
+          "truth": "cancel",
+          "pred": "cancel",
+          "ok": true
+        },
+        {
+          "id": "c11",
+          "text": "取消预约号 15",
+          "truth": "cancel",
+          "pred": "cancel",
+          "ok": true
+        },
+        {
+          "id": "c13",
+          "text": "帮我退一下后天的会议室",
+          "truth": "cancel",
+          "pred": "chitchat",
+          "ok": false
+        },
+        {
+          "id": "c14",
+          "text": "那个预约取消，号是8",
+          "truth": "cancel",
+          "pred": "cancel",
+          "ok": true
+        },
+        {
+          "id": "c15",
+          "text": "取消掉我明天的羽毛球场地",
+          "truth": "cancel",
+          "pred": "cancel",
+          "ok": true
+        },
+        {
+          "id": "c17",
+          "text": "明天的座位不要了，退了吧",
+          "truth": "cancel",
+          "pred": "chitchat",
+          "ok": false
+        },
+        {
+          "id": "c18",
+          "text": "帮我撤销周四上午会议室的预约",
+          "truth": "cancel",
+          "pred": "book",
+          "ok": false
+        },
+        {
+          "id": "c19",
+          "text": "取消预约5",
+          "truth": "cancel",
+          "pred": "cancel",
+          "ok": true
+        },
+        {
+          "id": "c20",
+          "text": "我订错时间了，把明天九点的自习室取消",
+          "truth": "cancel",
+          "pred": "cancel",
+          "ok": true
+        },
+        {
+          "id": "c22",
+          "text": "取销预约号9",
+          "truth": "cancel",
+          "pred": "book",
+          "ok": false
+        },
+        {
+          "id": "c23",
+          "text": "帮我退掉那个羽毛球厂，周五晚七点的",
+          "truth": "cancel",
+          "pred": "cancel",
+          "ok": true
+        },
+        {
+          "id": "c25",
+          "text": "后天的会议是我不去了，退掉",
+          "truth": "cancel",
+          "pred": "cancel",
+          "ok": true
+        },
+        {
+          "id": "c26",
+          "text": "取消掉这个场景下的预约，预约号18",
+          "truth": "cancel",
+          "pred": "cancel",
+          "ok": true
+        },
+        {
+          "id": "c27",
+          "text": "我要取消预约，明天下午的自习室",
+          "truth": "cancel",
+          "pred": "cancel",
+          "ok": true
+        },
+        {
+          "id": "c29",
+          "text": "下午三点",
+          "truth": "cancel",
+          "pred": "cancel",
+          "ok": true
+        },
+        {
+          "id": "l01",
+          "text": "我的预约有哪些",
+          "truth": "list_my",
+          "pred": "list_my",
+          "ok": true
+        },
+        {
+          "id": "l02",
+          "text": "帮我看看我都约了什么",
+          "truth": "list_my",
+          "pred": "list_my",
+          "ok": true
+        },
+        {
+          "id": "l04",
+          "text": "我订了哪些东西",
+          "truth": "list_my",
+          "pred": "list_my",
+          "ok": true
+        },
+        {
+          "id": "l06",
+          "text": "看看我最近订的",
+          "truth": "list_my",
+          "pred": "book",
+          "ok": false
+        },
+        {
+          "id": "l07",
+          "text": "我约过哪些自习室",
+          "truth": "list_my",
+          "pred": "book",
+          "ok": false
+        },
+        {
+          "id": "l08",
+          "text": "我的预约列表",
+          "truth": "list_my",
+          "pred": "list_my",
+          "ok": true
+        },
+        {
+          "id": "l09",
+          "text": "帮我列一下我的预约",
+          "truth": "list_my",
+          "pred": "list_my",
+          "ok": true
+        },
+        {
+          "id": "l10",
+          "text": "我有哪些没取消的预约",
+          "truth": "list_my",
+          "pred": "cancel",
+          "ok": false
+        },
+        {
+          "id": "l12",
+          "text": "查我的预定",
+          "truth": "list_my",
+          "pred": "query",
+          "ok": false
+        },
+        {
+          "id": "l13",
+          "text": "我都约了啥",
+          "truth": "list_my",
+          "pred": "list_my",
+          "ok": true
+        },
+        {
+          "id": "l14",
+          "text": "看看我的订位记录",
+          "truth": "list_my",
+          "pred": "list_my",
+          "ok": true
+        },
+        {
+          "id": "l15",
+          "text": "我的预约号都是多少",
+          "truth": "list_my",
+          "pred": "list_my",
+          "ok": true
+        },
+        {
+          "id": "l16",
+          "text": "我之前预约的还在吗",
+          "truth": "list_my",
+          "pred": "book",
+          "ok": false
+        },
+        {
+          "id": "l18",
+          "text": "帮我查下我名下的预约",
+          "truth": "list_my",
+          "pred": "query",
+          "ok": false
+        },
+        {
+          "id": "l19",
+          "text": "我订过的场地都有哪些",
+          "truth": "list_my",
+          "pred": "list_scenarios",
+          "ok": false
+        },
+        {
+          "id": "l20",
+          "text": "我之前约的会议室",
+          "truth": "list_my",
+          "pred": "book",
+          "ok": false
+        },
+        {
+          "id": "l21",
+          "text": "我的预约能不能导出来看看",
+          "truth": "list_my",
+          "pred": "list_my",
+          "ok": true
+        },
+        {
+          "id": "l23",
+          "text": "我的预约情况",
+          "truth": "list_my",
+          "pred": "list_my",
+          "ok": true
+        },
+        {
+          "id": "l24",
+          "text": "我预约了哪些东西",
+          "truth": "list_my",
+          "pred": "list_my",
+          "ok": true
+        },
+        {
+          "id": "l26",
+          "text": "我最近都预定过什么",
+          "truth": "list_my",
+          "pred": "chitchat",
+          "ok": false
+        },
+        {
+          "id": "l27",
+          "text": "我名下有几个预约",
+          "truth": "list_my",
+          "pred": "book",
+          "ok": false
+        },
+        {
+          "id": "s01",
+          "text": "有哪些场景可以预约",
+          "truth": "list_scenarios",
+          "pred": "list_scenarios",
+          "ok": true
+        },
+        {
+          "id": "s03",
+          "text": "列出所有场景",
+          "truth": "list_scenarios",
+          "pred": "list_scenarios",
+          "ok": true
+        },
+        {
+          "id": "s04",
+          "text": "平台支持哪些预约场景",
+          "truth": "list_scenarios",
+          "pred": "list_scenarios",
+          "ok": true
+        },
+        {
+          "id": "s05",
+          "text": "都有什么场地可以约",
+          "truth": "list_scenarios",
+          "pred": "list_scenarios",
+          "ok": true
+        },
+        {
+          "id": "s07",
+          "text": "我想看看有哪些类型的预约",
+          "truth": "list_scenarios",
+          "pred": "list_scenarios",
+          "ok": true
+        },
+        {
+          "id": "s08",
+          "text": "场景列表在哪看",
+          "truth": "list_scenarios",
+          "pred": "list_scenarios",
+          "ok": true
+        },
+        {
+          "id": "s10",
+          "text": "有什么可以订的",
+          "truth": "list_scenarios",
+          "pred": "list_scenarios",
+          "ok": true
+        },
+        {
+          "id": "s12",
+          "text": "你们支持哪些场地",
+          "truth": "list_scenarios",
+          "pred": "chitchat",
+          "ok": false
+        },
+        {
+          "id": "s13",
+          "text": "现在有哪些场景开放预约",
+          "truth": "list_scenarios",
+          "pred": "list_scenarios",
+          "ok": true
+        },
+        {
+          "id": "s14",
+          "text": "都开放了什么预约类型",
+          "truth": "list_scenarios",
+          "pred": "book",
+          "ok": false
+        },
+        {
+          "id": "s15",
+          "text": "场景都有哪些",
+          "truth": "list_scenarios",
+          "pred": "list_scenarios",
+          "ok": true
+        },
+        {
+          "id": "s17",
+          "text": "有哪些自习室和会议室",
+          "truth": "list_scenarios",
+          "pred": "list_scenarios",
+          "ok": true
+        },
+        {
+          "id": "s18",
+          "text": "平台上有几种场景",
+          "truth": "list_scenarios",
+          "pred": "list_scenarios",
+          "ok": true
+        },
+        {
+          "id": "s19",
+          "text": "可预约的场地都有什么",
+          "truth": "list_scenarios",
+          "pred": "list_scenarios",
+          "ok": true
+        },
+        {
+          "id": "s20",
+          "text": "给我看看场景列表",
+          "truth": "list_scenarios",
+          "pred": "list_scenarios",
+          "ok": true
+        },
+        {
+          "id": "s22",
+          "text": "场竟列表在哪",
+          "truth": "list_scenarios",
+          "pred": "list_scenarios",
+          "ok": true
+        },
+        {
+          "id": "s23",
+          "text": "有哪些厂地可以约",
+          "truth": "list_scenarios",
+          "pred": "list_scenarios",
+          "ok": true
+        },
+        {
+          "id": "s25",
+          "text": "列出可约的场次",
+          "truth": "list_scenarios",
+          "pred": "book",
+          "ok": false
+        },
+        {
+          "id": "s26",
+          "text": "我该从哪里选场景",
+          "truth": "list_scenarios",
+          "pred": "list_scenarios",
+          "ok": true
+        },
+        {
+          "id": "s28",
+          "text": "帮我看看平台有哪些预约业务",
+          "truth": "list_scenarios",
+          "pred": "list_scenarios",
+          "ok": true
+        },
+        {
+          "id": "s29",
+          "text": "场景都有啥，能预约的都算",
+          "truth": "list_scenarios",
+          "pred": "list_scenarios",
+          "ok": true
+        },
+        {
+          "id": "g01",
+          "text": "帮我生成5个羽毛球场地",
+          "truth": "configure",
+          "pred": "configure",
+          "ok": true
+        },
+        {
+          "id": "g02",
+          "text": "在自习室场景下新建资源，6个单人座位",
+          "truth": "configure",
+          "pred": "list_scenarios",
+          "ok": false
+        },
+        {
+          "id": "g03",
+          "text": "给我批量创建10个自习室座位",
+          "truth": "configure",
+          "pred": "chitchat",
+          "ok": false
+        },
+        {
+          "id": "g04",
+          "text": "会议室场景下添加3间会议室",
+          "truth": "configure",
+          "pred": "list_scenarios",
+          "ok": false
+        },
+        {
+          "id": "g06",
+          "text": "批量生成8个羽毛球场",
+          "truth": "configure",
+          "pred": "configure",
+          "ok": true
+        },
+        {
+          "id": "g07",
+          "text": "创建一个会议室资源，能坐20人",
+          "truth": "configure",
+          "pred": "chitchat",
+          "ok": false
+        },
+        {
+          "id": "g08",
+          "text": "在会议室场景下加5间小会议室",
+          "truth": "configure",
+          "pred": "list_scenarios",
+          "ok": false
+        },
+        {
+          "id": "g09",
+          "text": "帮我配置一个自习室场景",
+          "truth": "configure",
+          "pred": "list_scenarios",
+          "ok": false
+        },
+        {
+          "id": "g11",
+          "text": "新建资源：羽毛球场地6片，价格30",
+          "truth": "configure",
+          "pred": "configure",
+          "ok": true
+        },
+        {
+          "id": "g12",
+          "text": "帮我在健身场景下批量生成器材资源",
+          "truth": "configure",
+          "pred": "list_scenarios",
+          "ok": false
+        },
+        {
+          "id": "g14",
+          "text": "添加资源，会议室5间，每间8人",
+          "truth": "configure",
+          "pred": "configure",
+          "ok": true
+        },
+        {
+          "id": "g16",
+          "text": "创建场景：瑜伽室，再生成4个时间段资源",
+          "truth": "configure",
+          "pred": "list_scenarios",
+          "ok": false
+        },
+        {
+          "id": "g17",
+          "text": "帮我生成几个桌游包间场地",
+          "truth": "configure",
+          "pred": "configure",
+          "ok": true
+        },
+        {
+          "id": "g19",
+          "text": "新建10个健身器材资源",
+          "truth": "configure",
+          "pred": "chitchat",
+          "ok": false
+        },
+        {
+          "id": "g20",
+          "text": "生成5个共享工位",
+          "truth": "configure",
+          "pred": "chitchat",
+          "ok": false
+        },
+        {
+          "id": "g21",
+          "text": "在羽毛球馆场景下生成8片场地",
+          "truth": "configure",
+          "pred": "list_scenarios",
+          "ok": false
+        },
+        {
+          "id": "g23",
+          "text": "新建一个场竟，名字叫阅读区",
+          "truth": "configure",
+          "pred": "chitchat",
+          "ok": false
+        },
+        {
+          "id": "g24",
+          "text": "添加6个自习室坐位资源",
+          "truth": "configure",
+          "pred": "chitchat",
+          "ok": false
+        },
+        {
+          "id": "g25",
+          "text": "帮我批量生成会议室，先来4间",
+          "truth": "configure",
+          "pred": "configure",
+          "ok": true
+        },
+        {
+          "id": "g26",
+          "text": "创建资源：自习室座位，20个",
+          "truth": "configure",
+          "pred": "configure",
+          "ok": true
+        },
+        {
+          "id": "g28",
+          "text": "新建场景共享健身房，再批量加10个资源",
+          "truth": "configure",
+          "pred": "list_scenarios",
+          "ok": false
+        },
+        {
+          "id": "t01",
+          "text": "你好",
+          "truth": "chitchat",
+          "pred": "chitchat",
+          "ok": true
+        },
+        {
+          "id": "t02",
+          "text": "谢谢你",
+          "truth": "chitchat",
+          "pred": "chitchat",
+          "ok": true
+        },
+        {
+          "id": "t03",
+          "text": "今天天气怎么样",
+          "truth": "chitchat",
+          "pred": "chitchat",
+          "ok": true
+        },
+        {
+          "id": "t05",
+          "text": "在吗",
+          "truth": "chitchat",
+          "pred": "chitchat",
+          "ok": true
+        },
+        {
+          "id": "t06",
+          "text": "早上好",
+          "truth": "chitchat",
+          "pred": "chitchat",
+          "ok": true
+        },
+        {
+          "id": "t07",
+          "text": "哈哈",
+          "truth": "chitchat",
+          "pred": "chitchat",
+          "ok": true
+        },
+        {
+          "id": "t09",
+          "text": "拜拜",
+          "truth": "chitchat",
+          "pred": "chitchat",
+          "ok": true
+        },
+        {
+          "id": "t10",
+          "text": "你能干什么",
+          "truth": "chitchat",
+          "pred": "chitchat",
+          "ok": true
+        },
+        {
+          "id": "t11",
+          "text": "我随便问问",
+          "truth": "chitchat",
+          "pred": "chitchat",
+          "ok": true
+        },
+        {
+          "id": "t13",
+          "text": "好无聊啊",
+          "truth": "chitchat",
+          "pred": "chitchat",
+          "ok": true
+        },
+        {
+          "id": "t14",
+          "text": "你吃了吗",
+          "truth": "chitchat",
+          "pred": "chitchat",
+          "ok": true
+        },
+        {
+          "id": "t15",
+          "text": "讲个笑话",
+          "truth": "chitchat",
+          "pred": "chitchat",
+          "ok": true
+        },
+        {
+          "id": "t17",
+          "text": "好的收到",
+          "truth": "chitchat",
+          "pred": "chitchat",
+          "ok": true
+        },
+        {
+          "id": "t18",
+          "text": "嗯嗯",
+          "truth": "chitchat",
+          "pred": "chitchat",
+          "ok": true
+        },
+        {
+          "id": "t20",
+          "text": "帮我写个python脚本",
+          "truth": "chitchat",
+          "pred": "chitchat",
+          "ok": true
+        },
+        {
+          "id": "t22",
+          "text": "你多大了",
+          "truth": "chitchat",
+          "pred": "chitchat",
+          "ok": true
+        },
+        {
+          "id": "t24",
+          "text": "场景这个词怎么读",
+          "truth": "chitchat",
+          "pred": "list_scenarios",
+          "ok": false
+        },
+        {
+          "id": "t26",
+          "text": "你们这个场景做得不错",
+          "truth": "chitchat",
+          "pred": "list_scenarios",
+          "ok": false
+        },
+        {
+          "id": "t28",
+          "text": "谢谢，改天再约",
+          "truth": "chitchat",
+          "pred": "book",
+          "ok": false
+        },
+        {
+          "id": "t29",
+          "text": "你好，我想先了解一下",
+          "truth": "chitchat",
+          "pred": "chitchat",
+          "ok": true
+        },
+        {
+          "id": "t30",
+          "text": "哈哈，你太有意思了",
+          "truth": "chitchat",
+          "pred": "chitchat",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "split": "test",
+      "total": 63,
+      "correct": 33,
+      "accuracy": 0.5238095238095238,
+      "per_intent": {
+        "book": {
+          "support": 9,
+          "precision": 0.18181818181818182,
+          "recall": 0.2222222222222222,
+          "f1": 0.19999999999999998
+        },
+        "query": {
+          "support": 9,
+          "precision": 0.75,
+          "recall": 0.6666666666666666,
+          "f1": 0.7058823529411765
+        },
+        "cancel": {
+          "support": 9,
+          "precision": 1.0,
+          "recall": 0.5555555555555556,
+          "f1": 0.7142857142857143
+        },
+        "list_my": {
+          "support": 9,
+          "precision": 1.0,
+          "recall": 0.4444444444444444,
+          "f1": 0.6153846153846153
+        },
+        "list_scenarios": {
+          "support": 9,
+          "precision": 0.47368421052631576,
+          "recall": 1.0,
+          "f1": 0.6428571428571429
+        },
+        "configure": {
+          "support": 9,
+          "precision": 1.0,
+          "recall": 0.1111111111111111,
+          "f1": 0.19999999999999998
+        },
+        "chitchat": {
+          "support": 9,
+          "precision": 0.4,
+          "recall": 0.6666666666666666,
+          "f1": 0.5
+        }
+      },
+      "results": [
+        {
+          "id": "b06",
+          "text": "帮我把明天10点的自习室订上",
+          "truth": "book",
+          "pred": "book",
+          "ok": true
+        },
+        {
+          "id": "b09",
+          "text": "帮我留个位置，周日全天",
+          "truth": "book",
+          "pred": "query",
+          "ok": false
+        },
+        {
+          "id": "b12",
+          "text": "明天上午十点，自习室A1，帮我按住",
+          "truth": "book",
+          "pred": "chitchat",
+          "ok": false
+        },
+        {
+          "id": "b16",
+          "text": "周四中午会议室，一小时",
+          "truth": "book",
+          "pred": "chitchat",
+          "ok": false
+        },
+        {
+          "id": "b19",
+          "text": "晚上八点那个会议室我要了",
+          "truth": "book",
+          "pred": "chitchat",
+          "ok": false
+        },
+        {
+          "id": "b21",
+          "text": "后天上午",
+          "truth": "book",
+          "pred": "book",
+          "ok": true
+        },
+        {
+          "id": "b24",
+          "text": "我想预定一间会议是，后天下午三点",
+          "truth": "book",
+          "pred": "chitchat",
+          "ok": false
+        },
+        {
+          "id": "b26",
+          "text": "明天早上八点帮我锁个坐位",
+          "truth": "book",
+          "pred": "chitchat",
+          "ok": false
+        },
+        {
+          "id": "b28",
+          "text": "自习室这个场景，明天帮我约A1，9:00-10:00",
+          "truth": "book",
+          "pred": "list_scenarios",
+          "ok": false
+        },
+        {
+          "id": "q03",
+          "text": "后天下午会议室能约吗",
+          "truth": "query",
+          "pred": "query",
+          "ok": true
+        },
+        {
+          "id": "q06",
+          "text": "明天9点到11点A1有人预约吗",
+          "truth": "query",
+          "pred": "book",
+          "ok": false
+        },
+        {
+          "id": "q11",
+          "text": "帮我查查后天上午羽毛球场地的情况",
+          "truth": "query",
+          "pred": "query",
+          "ok": true
+        },
+        {
+          "id": "q16",
+          "text": "查一下明早九点A2是不是空的",
+          "truth": "query",
+          "pred": "query",
+          "ok": true
+        },
+        {
+          "id": "q20",
+          "text": "明晚七点羽毛球场地还约得到吗",
+          "truth": "query",
+          "pred": "book",
+          "ok": false
+        },
+        {
+          "id": "q24",
+          "text": "明天上午的会议是还有空位吗",
+          "truth": "query",
+          "pred": "query",
+          "ok": true
+        },
+        {
+          "id": "q26",
+          "text": "明天九点那场自习室有人占了吗",
+          "truth": "query",
+          "pred": "chitchat",
+          "ok": false
+        },
+        {
+          "id": "q28",
+          "text": "明早八点自习室还有位吗",
+          "truth": "query",
+          "pred": "query",
+          "ok": true
+        },
+        {
+          "id": "q29",
+          "text": "那后天上午呢",
+          "truth": "query",
+          "pred": "query",
+          "ok": true
+        },
+        {
+          "id": "c01",
+          "text": "取消预约号3",
+          "truth": "cancel",
+          "pred": "cancel",
+          "ok": true
+        },
+        {
+          "id": "c05",
+          "text": "cancel reservation 5",
+          "truth": "cancel",
+          "pred": "cancel",
+          "ok": true
+        },
+        {
+          "id": "c07",
+          "text": "预约号7不要了",
+          "truth": "cancel",
+          "pred": "book",
+          "ok": false
+        },
+        {
+          "id": "c12",
+          "text": "明天下午的健身房我不去了",
+          "truth": "cancel",
+          "pred": "cancel",
+          "ok": true
+        },
+        {
+          "id": "c16",
+          "text": "预约号23帮我作废",
+          "truth": "cancel",
+          "pred": "book",
+          "ok": false
+        },
+        {
+          "id": "c21",
+          "text": "明天的自习室取消，我有事",
+          "truth": "cancel",
+          "pred": "cancel",
+          "ok": true
+        },
+        {
+          "id": "c24",
+          "text": "预约号11帮我取消下，不去了",
+          "truth": "cancel",
+          "pred": "cancel",
+          "ok": true
+        },
+        {
+          "id": "c28",
+          "text": "自习室场景那个预约不要了",
+          "truth": "cancel",
+          "pred": "list_scenarios",
+          "ok": false
+        },
+        {
+          "id": "c30",
+          "text": "预约号26",
+          "truth": "cancel",
+          "pred": "book",
+          "ok": false
+        },
+        {
+          "id": "l03",
+          "text": "查一下我的预约记录",
+          "truth": "list_my",
+          "pred": "list_my",
+          "ok": true
+        },
+        {
+          "id": "l05",
+          "text": "我明天有什么预约",
+          "truth": "list_my",
+          "pred": "list_scenarios",
+          "ok": false
+        },
+        {
+          "id": "l11",
+          "text": "我本周的预约有哪些",
+          "truth": "list_my",
+          "pred": "list_scenarios",
+          "ok": false
+        },
+        {
+          "id": "l17",
+          "text": "我有哪些预约快开始了",
+          "truth": "list_my",
+          "pred": "list_scenarios",
+          "ok": false
+        },
+        {
+          "id": "l22",
+          "text": "看看我明天的预约安排",
+          "truth": "list_my",
+          "pred": "book",
+          "ok": false
+        },
+        {
+          "id": "l25",
+          "text": "查一下我自己的预约",
+          "truth": "list_my",
+          "pred": "query",
+          "ok": false
+        },
+        {
+          "id": "l28",
+          "text": "我所有的预约记录列一下",
+          "truth": "list_my",
+          "pred": "list_my",
+          "ok": true
+        },
+        {
+          "id": "l29",
+          "text": "我的预约里有没有明天的",
+          "truth": "list_my",
+          "pred": "list_my",
+          "ok": true
+        },
+        {
+          "id": "l30",
+          "text": "帮我看看我的预约列表，最近一周的",
+          "truth": "list_my",
+          "pred": "list_my",
+          "ok": true
+        },
+        {
+          "id": "s02",
+          "text": "你们有什么可以约的",
+          "truth": "list_scenarios",
+          "pred": "list_scenarios",
+          "ok": true
+        },
+        {
+          "id": "s06",
+          "text": "现在开放了哪些场景",
+          "truth": "list_scenarios",
+          "pred": "list_scenarios",
+          "ok": true
+        },
+        {
+          "id": "s09",
+          "text": "你们平台有哪些可预约的项目",
+          "truth": "list_scenarios",
+          "pred": "list_scenarios",
+          "ok": true
+        },
+        {
+          "id": "s11",
+          "text": "帮我列一下可约场景",
+          "truth": "list_scenarios",
+          "pred": "list_scenarios",
+          "ok": true
+        },
+        {
+          "id": "s16",
+          "text": "能看到所有可约的场景吗",
+          "truth": "list_scenarios",
+          "pred": "list_scenarios",
+          "ok": true
+        },
+        {
+          "id": "s21",
+          "text": "有什么可以预约的地方",
+          "truth": "list_scenarios",
+          "pred": "list_scenarios",
+          "ok": true
+        },
+        {
+          "id": "s24",
+          "text": "你们这都有什么预约场景",
+          "truth": "list_scenarios",
+          "pred": "list_scenarios",
+          "ok": true
+        },
+        {
+          "id": "s27",
+          "text": "可约场景有哪些，列出来",
+          "truth": "list_scenarios",
+          "pred": "list_scenarios",
+          "ok": true
+        },
+        {
+          "id": "s30",
+          "text": "目前开放的预约场景有哪些",
+          "truth": "list_scenarios",
+          "pred": "list_scenarios",
+          "ok": true
+        },
+        {
+          "id": "g05",
+          "text": "帮我新建一个健身房场景",
+          "truth": "configure",
+          "pred": "list_scenarios",
+          "ok": false
+        },
+        {
+          "id": "g10",
+          "text": "生成20个自习室座位，编号A1到A20",
+          "truth": "configure",
+          "pred": "chitchat",
+          "ok": false
+        },
+        {
+          "id": "g13",
+          "text": "新建一个场景，叫共享工位",
+          "truth": "configure",
+          "pred": "list_scenarios",
+          "ok": false
+        },
+        {
+          "id": "g15",
+          "text": "把自习室资源批量加到50个",
+          "truth": "configure",
+          "pred": "chitchat",
+          "ok": false
+        },
+        {
+          "id": "g18",
+          "text": "配置场景规则，步长30分钟",
+          "truth": "configure",
+          "pred": "list_scenarios",
+          "ok": false
+        },
+        {
+          "id": "g22",
+          "text": "帮偶生成3个会议是资源",
+          "truth": "configure",
+          "pred": "chitchat",
+          "ok": false
+        },
+        {
+          "id": "g27",
+          "text": "配置一个羽毛球馆场景，生成6片场地",
+          "truth": "configure",
+          "pred": "list_scenarios",
+          "ok": false
+        },
+        {
+          "id": "g29",
+          "text": "帮我建2个场景，自习室和会议室",
+          "truth": "configure",
+          "pred": "list_scenarios",
+          "ok": false
+        },
+        {
+          "id": "g30",
+          "text": "生成资源，会议室A、B、C三间",
+          "truth": "configure",
+          "pred": "configure",
+          "ok": true
+        },
+        {
+          "id": "t04",
+          "text": "你是谁",
+          "truth": "chitchat",
+          "pred": "chitchat",
+          "ok": true
+        },
+        {
+          "id": "t08",
+          "text": "你叫什么名字",
+          "truth": "chitchat",
+          "pred": "chitchat",
+          "ok": true
+        },
+        {
+          "id": "t12",
+          "text": "这个系统是谁做的",
+          "truth": "chitchat",
+          "pred": "chitchat",
+          "ok": true
+        },
+        {
+          "id": "t16",
+          "text": "辛苦了",
+          "truth": "chitchat",
+          "pred": "chitchat",
+          "ok": true
+        },
+        {
+          "id": "t19",
+          "text": "你觉得我该学什么",
+          "truth": "chitchat",
+          "pred": "chitchat",
+          "ok": true
+        },
+        {
+          "id": "t21",
+          "text": "今天星期几",
+          "truth": "chitchat",
+          "pred": "chitchat",
+          "ok": true
+        },
+        {
+          "id": "t23",
+          "text": "这个预约功能挺好用的，就是界面丑了点",
+          "truth": "chitchat",
+          "pred": "book",
+          "ok": false
+        },
+        {
+          "id": "t25",
+          "text": "预约这两个字怎么写",
+          "truth": "chitchat",
+          "pred": "book",
+          "ok": false
+        },
+        {
+          "id": "t27",
+          "text": "我还没想好要不要预约",
+          "truth": "chitchat",
+          "pred": "book",
+          "ok": false
+        }
+      ]
+    }
+  ]
+}

@@ -16,12 +16,16 @@ classifier.apply_prev_intent，与 nodes.route_intent 的线上逻辑保持一�
 """
 import argparse
 import csv
+import hashlib
+import json
+import subprocess
 import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from app.agent.classifier import apply_prev_intent, detect_intent, detect_intent_llm
+from app.config import settings
 
 CASES_PATH = Path(__file__).resolve().parents[1] / "eval" / "cases.csv"
 INTENTS = ["book", "query", "cancel", "list_my", "list_scenarios", "configure", "chitchat"]
@@ -103,6 +107,57 @@ def report(name, rows, results, show_error, engine):
         print(f"  [{r['id']}] {r['text']}  正确={r['intent']} 识别={got}{extra}")
 
 
+def _dataset_version() -> str:
+    return hashlib.sha256(CASES_PATH.read_bytes()).hexdigest()[:12]
+
+
+def _git_commit() -> str:
+    try:
+        return subprocess.check_output(
+            ["git", "rev-parse", "--short", "HEAD"], text=True, stderr=subprocess.DEVNULL
+        ).strip()
+    except Exception:
+        return "unknown"
+
+
+def build_snapshot(split, rows, results, engine):
+    total = len(rows)
+    ok = sum(1 for r, g in zip(rows, results) if r["intent"] == g)
+    per_intent = {}
+    for label in INTENTS:
+        support = sum(1 for r in rows if r["intent"] == label)
+        if not support:
+            continue
+        tp = sum(1 for r, g in zip(rows, results) if r["intent"] == label and g == label)
+        fp = sum(1 for r, g in zip(rows, results) if r["intent"] != label and g == label)
+        precision = tp / (tp + fp) if tp + fp else 0.0
+        recall = tp / support
+        f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
+        per_intent[label] = {
+            "support": support,
+            "precision": precision,
+            "recall": recall,
+            "f1": f1,
+        }
+    return {
+        "split": split,
+        "total": total,
+        "correct": ok,
+        "accuracy": ok / total if total else 0.0,
+        "per_intent": per_intent,
+        "results": [
+            {
+                "id": r["id"],
+                "text": r["text"],
+                "truth": r["intent"],
+                "pred": g,
+                "ok": r["intent"] == g,
+            }
+            for r, g in zip(rows, results)
+        ],
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description="意图识别评测")
     parser.add_argument(
@@ -123,10 +178,16 @@ def main():
         default="llm",
         help="分类引擎：llm 调 DeepSeek（默认），rule 为纯关键词规则基线",
     )
+    parser.add_argument(
+        "--save",
+        default="",
+        help="把结果快照写成 JSON，例如 ../eval/snapshots/intent-baseline.json",
+    )
     args = parser.parse_args()
 
     rows = load_cases()
     splits = ["dev", "test"] if args.split == "all" else [args.split]
+    snapshots = []
     start = time.time()
     for split in splits:
         subset = [r for r in rows if r["split"] == split]
@@ -134,7 +195,31 @@ def main():
             print("\n注意：test 集只用于最终验收，不要据此回头调 prompt。")
         results = run_suite(subset, args.engine)
         report(split, subset, results, args.show_error, args.engine)
-    print(f"\n耗时：{time.time() - start:.1f}s（并发={MAX_WORKERS}）")
+        snapshots.append(build_snapshot(split, subset, results, args.engine))
+    total_duration = time.time() - start
+    print(f"\n耗时：{total_duration:.1f}s（并发={MAX_WORKERS}）")
+
+    if args.save:
+        path = Path(args.save)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        payload = {
+            "dataset": "eval/cases.csv",
+            "dataset_version": _dataset_version(),
+            "dataset_size": {
+                "total": len(rows),
+                "dev": sum(1 for r in rows if r["split"] == "dev"),
+                "test": sum(1 for r in rows if r["split"] == "test"),
+            },
+            "git_commit": _git_commit(),
+            "model": settings.DEEPSEEK_MODEL,
+            "engine": args.engine,
+            "workers": MAX_WORKERS,
+            "timestamp": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+            "duration_sec": round(total_duration, 2),
+            "splits": snapshots,
+        }
+        path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"快照已写入：{path}")
 
 
 if __name__ == "__main__":
